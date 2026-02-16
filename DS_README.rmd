@@ -1,0 +1,139 @@
+# What Makes A Song Popular? - Data Science Project
+
+## Project Overview
+
+This data science project explores the relationship between song characteristics and their popularity on music streaming platforms. Using a comprehensive Spotify tracks dataset, we develop and compare multiple regression models to predict a song's popularity score (0-100) based on audio features and metadata.
+
+**Project Team:**
+- Kelvin K. Ahiakpor
+- Elizabeth Avevor Afful
+- Bryan Hans-Ampiah
+
+**Course:** CS461: Data Science  
+**Instructor:** Kwabena Bamfo  
+**Date:** April 29, 2025
+
+---
+
+## Objective
+
+The primary goal is to model and predict song popularity using machine learning techniques. We analyze audio features (tempo, energy, danceability, valence) and metadata (genre, key, mode) to understand what characteristics contribute to a song's success on streaming platforms.
+
+---
+
+## Dataset
+
+We used the **"Spotify Tracks DB"** dataset from Kaggle, containing 232,725 tracks with 18 features including:
+- **Audio features:** acousticness, danceability, energy, instrumentalness, liveness, loudness, speechiness, tempo, valence
+- **Metadata:** genre, artist_name, track_name, key, mode, time_signature
+- **Target variable:** popularity (0-100 score)
+
+**Source:** [ultimate-spotify-tracks-db](https://www.kaggle.com/datasets/zaheenhamidani/ultimate-spotify-tracks-db)
+
+---
+
+## Methodology
+
+### 1. Exploratory Data Analysis
+- Distribution analysis and skewness examination
+- Correlation matrix analysis
+- Feature relationships with popularity
+- Genre-based popularity patterns
+- Identification of top artists and tracks
+
+### 2. Data Preprocessing
+- **Feature Engineering:**
+  - Log transforms for skewed features (duration_ms, speechiness, instrumentalness)
+  - Square root transform for liveness
+  - Reflect + log transform for loudness
+  - Interaction features (energy-danceability, loudness-valence)
+  - Ratio features (acoustic-energy ratio)
+  - Domain knowledge features (complexity metric)
+
+- **Categorical Encoding:**
+  - Linear models: One-hot encoding (top 20 genres + "Other")
+  - Tree models: Target encoding for genre, ordinal encoding for key
+
+- **Feature Selection:** Selected features with |correlation| > 0.2
+
+### 3. Models Implemented
+
+| Model | R² Score | RMSE | MAE |
+|-------|----------|------|-----|
+| Linear Regression | 0.564 | 12.05 | 9.18 |
+| Decision Tree | 0.454 | 13.48 | 9.97 |
+| Random Forest | **0.714** | **9.75** | **7.39** |
+
+---
+
+## Key Findings
+
+1. **Best Performance:** Random Forest achieved the highest accuracy with R² = 0.714
+2. **Important Features:** 
+   - loudness (0.363 correlation with popularity)
+   - danceability (0.257 correlation)
+   - energy (0.249 correlation)
+   - Genre proved to be a significant predictor
+   - Transformed features (instrumentalness_log, loudness_reflect_log) showed improved predictive power
+
+3. **Data Insights:**
+   - Most songs have popularity scores between 30-55
+   - Significant number of undiscovered songs (popularity = 0) required preprocessing
+   - Weak linear correlations necessitated feature engineering and tree-based models
+
+---
+
+## Technologies Used
+
+- **Python 3.10+**
+- **Data Processing:** pandas, numpy, scipy
+- **Visualization:** matplotlib, seaborn
+- **Machine Learning:** scikit-learn
+  - Linear Regression
+  - Decision Tree Regressor
+  - Random Forest Regressor
+- **Environment:** Google Colab with GPU acceleration
+
+---
+
+## Getting Started
+### Download the necessary Prerequisites
+- Clone the repository `DataScience_SpotifyFeatures`
+- Download the dataset from Kaggle at "https://www.kaggle.com/datasets/zaheenhamidani/ultimate-spotify-tracks-db"
+- Place SpotifyFeatures.csv in the same directory as the notebook
+- Run the Jupyter notebook ##DataScience_SpotifyFeatures.ipynb##
+
+---
+
+## Results Summary
+The Random Forest model significantly outperformed both Linear Regression and Decision Tree models, demonstrating that:
+
+Non-linear relationships better capture the complexity of music popularity
+
+Feature engineering (log transforms, interactions) improved model performance
+
+Genre encoding and audio features collectively contribute to predictive power
+
+Best Model Performance: Random Forest
+
+R² Score: 0.714
+
+RMSE: 9.75
+
+MAE: 7.39
+
+---
+
+## References
+
+- Kaggle Dataset: https://www.kaggle.com/datasets/zaheenhamidani/ultimate-spotify-tracks-db
+
+- Scikit-learn Documentation
+
+- Course materials from CS461: Data Science
+
+
+---
+## License
+- This project is for educational purposes as part of CS461 coursework.
+
